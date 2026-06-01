@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================================
+   Sunstone (Lumos) Design System — Tokens  (Brand Guidelines §2)
+   Font: Public Sans — Base: 16px / 24px
+   =================================================================== */
+:root {
+  color-scheme: light;
+
+  /* PRIMARY (deep navy) */
+  --color-primary: #22366a;
+  --color-primary-2: #909ab4;
+  --color-primary-3: #f5f6fa;
+  --color-primary-4: #151f39;
+  --color-primary-5: #405792;
+
+  /* SECONDARY (warm gold) */
+  --color-secondary: #c88c32;
+  --color-secondary-2: #dec79e;
+  --color-secondary-3: #f2e8d8;
+
+  /* FUNCTIONAL */
+  --color-success-1: #40bf7f;
+  --color-success-2: #26734c;
+  --color-success-5: #e0f5eb;
+  --color-info-1: #33a9ff;
+  --color-info-2: #005999;
+  --color-info-5: #def1ff;
+  --color-warning-1: #ffb21a;
+  --color-warning-2: #996600;
+  --color-warning-5: #fff3da;
+  --color-error-1: #f64c4c;
+  --color-error-2: #910808;
+  --color-error-5: #fee2e2;
+
+  /* SEMANTIC */
+  --fg-1: rgba(12, 12, 12, 1);
+  --fg-2: rgba(12, 12, 12, 0.7);
+  --fg-3: rgba(12, 12, 12, 0.4);
+  --fg-on-dark: #ffffff;
+  --bg-1: #ffffff;
+  --bg-2: #f5f6fa;
+  --bg-dark: #151f39;
+  --border-1: rgba(12, 12, 12, 0.1);
+  --border-2: rgba(12, 12, 12, 0.2);
+
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.2s;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px; /* absolute px, never a ratio */
+  color: var(--fg-1);
+  background: var(--bg-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Global zoom: makes 100% browser zoom read like ~80%. Tune this one value (1 = no zoom). */
+  zoom: 0.8;
+}
+
+/* ─── Signature header pattern (gold caption above a navy headline) ─── */
+.greeting {
+  font: 600 12px/16px var(--font-sans);
+  color: var(--color-secondary);
+  text-transform: none;
+  margin: 0;
+}
+
+/* ─── Cards: white surface, shadow-only, NO border ─── */
+.glass-card {
+  background: #ffffff;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* ─── Material Symbols (legacy — still used by not-yet-migrated pages) ─── */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+}
