@@ -4,7 +4,7 @@
 // variant="daily": email + technical task URL + LinkedIn post URL  -> "Submit & Unlock {next}"
 // variant="final": email + GitHub repo URL + demo video URL        -> "Submit Final Project"
 //
-// Open site: anyone can try, but submissions are @sunstone.in-only. Every valid submission is logged
+// Open site: anyone with a valid email can submit. Every valid submission is logged
 // to Tasks_LIPs via /api/submit (which also reads enrolment). We then show, in-app:
 //   enrolled     -> "Congratulations, logged ✅"
 //   not enrolled -> "You're not enrolled" (still logged, for behaviour data)
@@ -12,12 +12,12 @@ import { useState } from "react";
 
 const FIELD_SETS = {
   daily: [
-    { name: "email", label: "EMAIL ADDRESS", type: "email", icon: "mail", placeholder: "you@sunstone.in" },
+    { name: "email", label: "EMAIL ADDRESS", type: "email", icon: "mail", placeholder: "you@example.com" },
     { name: "tech_url", label: "TECHNICAL TASK URL (GITHUB/COLAB)", type: "url", icon: "code", placeholder: "https://github.com/yourusername/repo" },
     { name: "linkedin_url", label: "LINKEDIN POST URL", type: "url", icon: "link", placeholder: "https://linkedin.com/posts/..." },
   ],
   final: [
-    { name: "email", label: "EMAIL ADDRESS", type: "email", icon: "mail", placeholder: "you@sunstone.in" },
+    { name: "email", label: "EMAIL ADDRESS", type: "email", icon: "mail", placeholder: "you@example.com" },
     { name: "repo_url", label: "GITHUB REPO URL", type: "url", icon: "code", placeholder: "https://github.com/yourusername/final-project" },
     { name: "video_url", label: "DEMO VIDEO URL", type: "url", icon: "smart_display", placeholder: "https://youtu.be/..." },
   ],
@@ -43,8 +43,8 @@ export default function LIPSubmissionForm({ daySlug = "day-1", variant = "daily"
         setError(`Please fill in ${f.label.toLowerCase()}.`);
         return;
       }
-      if (f.name === "email" && !/^[^@\s]+@sunstone\.in$/i.test(v)) {
-        setError("Please use your @sunstone.in email — personal emails can't submit here.");
+      if (f.name === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) {
+        setError("Please enter a valid email.");
         return;
       }
       if (f.type === "url" && !/^https?:\/\/.+/i.test(v)) {

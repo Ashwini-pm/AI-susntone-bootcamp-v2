@@ -4,7 +4,8 @@ import { FORM_ENDPOINT } from "@/lib/config";
 // Why a proxy: Apps Script POST responses aren't reliably readable from the browser, but GET
 // responses are. So we READ enrolment via GET (?email=) and WRITE the submission via POST.
 // Same-origin for the browser (no CORS), zero extra cost (Vercel serverless, free at this scale).
-const DOMAIN = "@sunstone.in";
+// Any valid email accepted — students don't have @sunstone.in addresses (matches /api/register).
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export async function POST(request) {
   let body;
@@ -15,9 +16,8 @@ export async function POST(request) {
   }
 
   const email = String(body.email || "").trim();
-  // Layer: hard @sunstone.in gate (also enforced in Apps Script).
-  if (!email.toLowerCase().endsWith(DOMAIN)) {
-    return Response.json({ ok: false, error: `Only ${DOMAIN} emails are allowed.` });
+  if (!EMAIL_RE.test(email)) {
+    return Response.json({ ok: false, error: "Please enter a valid email." });
   }
 
   // 1) Read enrolment status (GET → reliably readable JSON).
