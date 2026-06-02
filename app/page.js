@@ -1,13 +1,23 @@
 import Script from "next/script";
 import Nav from "@/components/Nav";
-import CaraIntake from "@/components/CaraIntake";
+import GraduateStage from "@/components/GraduateStage";
+import ApplySection from "@/components/ApplySection";
 import CurriculumSection from "@/components/CurriculumSection";
 import EnrollCTA from "@/components/EnrollCTA";
 import Footer from "@/components/Footer";
+import { registrationsClosed, daysWithStatus } from "@/lib/schedule";
+
+// Apply-section layout: "split" (left copy + right form) or "centered" (form centered). Flip to compare.
+const APPLY_LAYOUT = "split";
+
+// Re-evaluate (ISR ~10 min) so the intake → submission swap flips on the registration-close date.
+export const revalidate = 600;
 
 export default function LandingPage() {
+  const closed = registrationsClosed();
+  const days = daysWithStatus();
   return (
-    <div className="bg-surface text-on-surface min-h-screen">
+    <div className="bg-background text-on-surface min-h-screen">
       <Nav />
 
       <main className="pt-20">
@@ -54,81 +64,7 @@ export default function LandingPage() {
                 </div>
               </div>
               <div className="lg:w-1/2 w-full">
-                <CaraIntake />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Verified Graduate Result */}
-        <section className="bg-white py-24 px-margin-desktop border-y border-outline-variant" id="case">
-          <div className="max-w-container-max mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="font-headline-lg text-headline-lg mb-4">The proof in the project</h2>
-              <p className="text-on-surface-variant font-body-lg text-body-lg">Real results from our pilot batch graduate.</p>
-            </div>
-            <div className="bento-grid">
-              <div className="col-span-12 lg:col-span-8 bg-white rounded-lg shadow-sm p-8 flex flex-col md:flex-row gap-8">
-                <div className="md:w-1/2 rounded-lg bg-surface-container p-6 flex items-center justify-center relative">
-                  <div className="text-center">
-                    <i className="fa-solid fa-rocket text-secondary text-[40px] mb-4" aria-hidden="true" />
-                    <h3 className="font-headline-md text-headline-md mb-2">ResolveAI</h3>
-                    <p className="text-on-surface-variant">&ldquo;Automated ticketing for SaaS&rdquo;</p>
-                  </div>
-                  <div className="absolute top-4 right-4 inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-xl font-label-sm text-label-sm">
-                    <i className="fa-solid fa-circle-check text-[12px]" aria-hidden="true" />
-                    <span>Sunstone verified</span>
-                  </div>
-                </div>
-                <div className="md:w-1/2 space-y-6">
-                  <div className="flex items-center gap-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img alt="Alumni" className="w-16 h-16 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGXKEXnezc4_BFDkeXJL5i_5imjRx07i00tYHEELT4JAE9nkb8yWrmfIh4pw51yMWVqeBW6vCtrzhuXdS40rN7Tn3_mF1ry0yxbKQQsMN4M7sPR3AY2TDrIzdbjyt0gEqx2kSCtbxFh_YqcPtr0m3PUvC5U7vBUG_lb8FwzuBp2sxbBaGNWFQzHgCly5UsLzYjVHMGXLHHGzoqSN9RBYQURRxd3DiIPQa5xxr7expYe27Taa2In573LCfZvsJ7-DYkYMkDboAYbYE" />
-                    <div>
-                      <p className="font-label-md text-label-md text-on-surface">Ananya Sharma</p>
-                      <p className="font-label-sm text-label-sm text-on-surface-variant">Class of &apos;24</p>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="bg-surface-container p-4 rounded-lg">
-                      <p className="font-label-sm text-label-sm text-on-surface-variant">Customers</p>
-                      <p className="font-headline-md text-headline-md text-primary">4 paying</p>
-                    </div>
-                    <div className="bg-surface-container p-4 rounded-lg">
-                      <p className="font-label-sm text-label-sm text-on-surface-variant">Monthly tickets</p>
-                      <p className="font-headline-md text-headline-md text-primary">1.4k</p>
-                    </div>
-                    <div className="bg-surface-container p-4 rounded-lg col-span-2">
-                      <p className="font-label-sm text-label-sm text-on-surface-variant">GitHub traction</p>
-                      <p className="font-headline-md text-headline-md text-primary">480 stars</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="col-span-12 lg:col-span-4 bg-primary text-on-primary rounded-lg p-8 flex flex-col justify-between">
-                <h4 className="font-headline-md text-headline-md">Tech stack used</h4>
-                <ul className="space-y-4 pt-6">
-                  <li className="flex items-center gap-3">
-                    <i className="fa-solid fa-plug text-[18px] w-5 text-center" aria-hidden="true" />
-                    <span className="font-label-md text-label-md">Claude 3.5 Sonnet API</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <i className="fa-solid fa-database text-[18px] w-5 text-center" aria-hidden="true" />
-                    <span className="font-label-md text-label-md">Vector database (RAG)</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <i className="fa-solid fa-robot text-[18px] w-5 text-center" aria-hidden="true" />
-                    <span className="font-label-md text-label-md">Autonomous agents</span>
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <i className="fa-solid fa-terminal text-[18px] w-5 text-center" aria-hidden="true" />
-                    <span className="font-label-md text-label-md">Next.js &amp; TypeScript</span>
-                  </li>
-                </ul>
-                <div className="mt-8 pt-6 border-t border-white/20">
-                  <p className="font-label-sm text-label-sm text-white/70">Outcome</p>
-                  <p className="text-body-lg text-label-md font-semibold">Placement-ready, AI-native</p>
-                </div>
+                <GraduateStage />
               </div>
             </div>
           </div>
@@ -323,9 +259,9 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="py-24 px-margin-desktop bg-background" id="certificate-section">
+        <section className="py-24 px-margin-desktop bg-background" id="what-you-get">
           <div className="max-w-container-max mx-auto">
-            <div className="grid lg:grid-cols-2 gap-16 items-start lg:items-center">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
               <div className="order-2 lg:order-1 flex justify-center">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -335,28 +271,92 @@ export default function LandingPage() {
                 />
               </div>
               <div className="order-1 lg:order-2 space-y-6 lg:max-w-xl">
-                <h2 className="font-headline-lg text-headline-lg leading-tight text-on-surface mb-2">
-                  Verifiable certificate of accomplishment
+                <p className="font-label-sm text-label-sm text-secondary">What you&apos;ll get</p>
+                <h2 className="font-headline-lg text-headline-lg leading-tight text-on-surface">
+                  More than a certificate.
                 </h2>
-                <p className="font-body-lg text-body-lg text-on-surface-variant mb-8">
-                  Upon completing the Sunstone AI bootcamp, you&apos;ll receive a verifiable certificate of
-                  accomplishment that you can link from your résumé and LinkedIn profile.
+                <p className="font-body-lg text-body-lg text-on-surface-variant">
+                  Complete the bootcamp and you walk away with proof, a product, and the tools to keep building.
                 </p>
+                <ul className="space-y-5">
+                  {[
+                    [
+                      "fa-certificate",
+                      "A verifiable certificate of accomplishment",
+                      "Link it straight from your résumé and LinkedIn — recruiters can verify it.",
+                    ],
+                    [
+                      "fa-bolt",
+                      "Claude Pro to keep shipping",
+                      "Top graduates get complimentary Claude Pro, so you keep building long after the cohort ends.",
+                    ],
+                    [
+                      "fa-rocket",
+                      "A real, deployed AI product",
+                      "A live URL and a GitHub repo for your portfolio — the highest-signal proof you can show.",
+                    ],
+                  ].map(([icon, title, body]) => (
+                    <li key={title} className="flex items-start gap-4">
+                      <span className="shrink-0 w-10 h-10 rounded-full bg-secondary/15 text-secondary flex items-center justify-center">
+                        <i className={`fa-solid ${icon} text-[16px]`} aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h4 className="font-headline-md text-[18px] leading-tight text-on-surface mb-1">{title}</h4>
+                        <p className="font-body-md text-body-md text-on-surface-variant">{body}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
                 <a
                   href="#apply"
                   className="bg-primary text-on-primary px-6 py-3 font-label-md text-label-md rounded hover:bg-navy-hover active:bg-navy-pressed transition-colors duration-fast ease-standard inline-flex items-center"
                 >
-                  Enroll now
+                  Apply now
                 </a>
               </div>
             </div>
           </div>
         </section>
 
+        {/* Action — Apply now (Cara) / submission panel when registrations close */}
+        <ApplySection closed={closed} days={days} layout={APPLY_LAYOUT} />
+
         {/* FAQ Section */}
-        <section className="py-24 px-margin-desktop max-w-3xl mx-auto" id="faq">
-          <h2 className="font-headline-lg text-headline-lg mb-12 text-center">Frequently asked questions</h2>
-          <div className="space-y-4">
+        <section className="py-24 px-margin-desktop max-w-container-max mx-auto" id="faq">
+          <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20 items-start">
+            {/* Left: intro + contact (sticky on desktop) */}
+            <div className="lg:sticky lg:top-28">
+              <p className="font-label-sm text-label-sm text-secondary mb-3">FAQ</p>
+              <h2 className="font-headline-lg text-headline-lg text-on-surface leading-tight">
+                Frequently asked questions
+              </h2>
+              <p className="font-body-lg text-body-lg text-on-surface-variant mt-4">
+                Everything you need to know before you apply.
+              </p>
+              <div className="mt-8 bg-white rounded-lg shadow-sm p-6">
+                <h4 className="font-headline-md text-[18px] leading-tight text-on-surface mb-1">Still have a question?</h4>
+                <p className="font-body-md text-body-md text-on-surface-variant mb-5">
+                  Reach the team and we&apos;ll get back to you.
+                </p>
+                <div className="flex items-center gap-3">
+                  {[
+                    ["Email", "mailto:hello@sunstone.in", "fa-solid fa-envelope"],
+                    ["WhatsApp", "#", "fa-brands fa-whatsapp"],
+                  ].map(([label, href, icon]) => (
+                    <a
+                      key={label}
+                      href={href}
+                      aria-label={label}
+                      className="w-10 h-10 rounded-full bg-surface-container text-primary flex items-center justify-center hover:bg-primary hover:text-on-primary transition-colors duration-fast ease-standard"
+                    >
+                      <i className={`${icon} text-[16px]`} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+            {/* Right: accordion */}
+            <div className="space-y-4">
             {[
               [
                 "What is the Sunstone AI Builder Bootcamp?",
@@ -423,6 +423,7 @@ export default function LandingPage() {
                 </div>
               </div>
             ))}
+            </div>
           </div>
         </section>
 

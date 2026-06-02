@@ -193,10 +193,7 @@ export default function CaraIntake() {
   const pct = Math.round((answeredCount / TOTAL) * 100);
 
   return (
-    <div
-      id="apply"
-      className="glass-card rounded-lg shadow-xl overflow-hidden flex flex-col min-h-[600px] scroll-mt-24"
-    >
+    <div className="glass-card rounded-lg shadow-xl overflow-hidden flex flex-col min-h-[600px]">
       {/* Header */}
       <div className="p-6 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
         <div className="flex items-center gap-4">

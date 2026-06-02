@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { bootcampStarted } from "@/lib/schedule";
 
 const TABS = [
   { label: "Bootcamp", href: "/bootcamp" },
@@ -22,6 +24,10 @@ function isActive(pathname, href) {
 
 export default function Nav() {
   const pathname = usePathname() || "/";
+  // Tabs stay hidden until the cohort starts (Day 0 = start − 1). Computed after mount so SSR and
+  // hydration always agree (no mismatch); pre-start it simply stays hidden.
+  const [started, setStarted] = useState(false);
+  useEffect(() => setStarted(bootcampStarted()), []);
   // Brand segmented control: 8px container in bg-2; active = white chip + shadow-sm.
   const active =
     "px-5 py-1.5 rounded bg-white text-primary font-label-md text-label-md shadow-sm whitespace-nowrap";
@@ -38,25 +44,17 @@ export default function Nav() {
           </Link>
         </div>
         <div className="flex-1 flex justify-center">
-          <div className="bg-surface-container border border-outline-variant rounded-lg px-1.5 py-1.5 flex gap-1">
-            {TABS.map((t) => (
-              <Link key={t.href} href={t.href} className={isActive(pathname, t.href) ? active : inactive}>
-                {t.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-        <div className="flex-1 flex justify-end items-center gap-4">
-          <div className="relative w-full max-w-xs">
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <i className="fa-solid fa-magnifying-glass text-on-surface-variant text-[14px]" aria-hidden="true" />
+          {started && (
+            <div className="bg-surface-container border border-outline-variant rounded-lg px-1.5 py-1.5 flex gap-1">
+              {TABS.map((t) => (
+                <Link key={t.href} href={t.href} className={isActive(pathname, t.href) ? active : inactive}>
+                  {t.label}
+                </Link>
+              ))}
             </div>
-            <input
-              type="text"
-              className="block w-full pl-9 pr-3 h-10 bg-white border border-outline rounded text-label-md font-label-md placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary transition-colors duration-fast ease-standard"
-              placeholder="Search"
-            />
-          </div>
+          )}
+        </div>
+        <div className="flex-1 flex justify-end items-center">
           <Link
             href="/#apply"
             className="bg-primary text-on-primary px-6 h-10 inline-flex items-center font-label-md text-label-md rounded hover:bg-navy-hover active:bg-navy-pressed transition-colors duration-fast ease-standard whitespace-nowrap"
