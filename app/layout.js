@@ -25,6 +25,11 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
+        {/* Wix Madefor Text: reading font for resource pages (async product UI) */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:ital,wght@0,400..800;1,400..800&display=swap"
+          rel="stylesheet"
+        />
         {/* Font Awesome — brand-mandated icon set */}
         <link
           rel="stylesheet"

@@ -27,6 +27,9 @@ module.exports = {
           2: "#DEC79E",
           3: "#F2E8D8",
         },
+        // async learning product accents (resource pages copy that UI verbatim)
+        "brand-purple": "#7c3aed",
+        "brand-purple-dark": "#6d28d9",
         // functional
         success: { DEFAULT: "#40BF7F", text: "#26734C", tint: "#E0F5EB" },
         info: { DEFAULT: "#33A9FF", text: "#005999", tint: "#DEF1FF" },
@@ -112,6 +115,7 @@ module.exports = {
       fontFamily: {
         // ONE font. All legacy family tokens collapse onto Public Sans.
         sans: ["Public Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        wix: ["Wix Madefor Text", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
         "display-lg": ["Public Sans", "sans-serif"],
         "display-lg-mobile": ["Public Sans", "sans-serif"],
         display: ["Public Sans", "sans-serif"],
